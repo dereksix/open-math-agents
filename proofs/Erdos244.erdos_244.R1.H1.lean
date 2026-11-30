@@ -21,8 +21,7 @@ theorem bridge : (∀ C : ℝ, 1 < C → ∃ K N0 : ℕ, 1 ≤ K ∧ ∀ N : ℕ
       ↑((Finset.range b).filter (fun m : ℕ => ∃ p k : ℕ, p.Prime ∧ p + ⌊C ^ k⌋₊ = m)) := by
     intro b
     ext m
-    simp only [Set.mem_inter_iff, Set.mem_univ, and_true, Set.mem_Iio, Finset.coe_filter,
-      Finset.mem_range, Set.mem_setOf_eq, hmemS]
+    simp [and_true, hmemS]
     exact and_comm
   have hIio : ∀ b : ℕ, (Set.univ ∩ Set.Iio b).ncard = b := by
     intro b
